@@ -25,8 +25,8 @@
 ### 2. Chroma subsampling (4:2:0)
 - Input: Cb and Cr planes at full resolution
 - Output: Cb and Cr planes at half width and half height
-- Downsampling: average each 2×2 group of pixels (decide and note whether you use a simple average or a filter)
-- Upsampling (decoder): nearest-neighbor or bilinear; record which one you chose
+- Downsampling: average each 2×2 group of pixels 
+- Upsampling (decoder): nearest-neighbor 
 - Edge case: for odd width or height, the last chroma sample covers a partial 2×2 group, so pad the plane before averaging
 - Runs on: CPU
 
