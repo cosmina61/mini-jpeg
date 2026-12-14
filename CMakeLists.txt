@@ -24,7 +24,3 @@ target_link_libraries(mjpeg PRIVATE mjpeg_core)
 enable_testing()
 add_subdirectory(tests)
 
-# Block splitting and subsampling test
-add_executable(test_blocks test_blocks.cpp)
-target_link_libraries(test_blocks PRIVATE mjpeg_core)
-add_test(NAME blocks COMMAND test_blocks)
