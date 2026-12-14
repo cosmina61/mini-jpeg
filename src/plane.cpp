@@ -1,20 +1,21 @@
 #include "plane.hpp"
+
 #include <algorithm>
 
-namespace mjpeg{
+namespace mjpeg {
 
-Plane pad_to_multiple(const Plane& src,int multiple)
-{
-    const int w=(src.width+multiple-1)/multiple*multiple;
-    const int h=(src.height+multiple-1)/multiple*multiple;
-    Plane out(w,h);
+Plane pad_to_multiple(const Plane& src, int multiple) {
+    const int w = (src.width + multiple - 1) / multiple * multiple;
+    const int h = (src.height + multiple - 1) / multiple * multiple;
+    Plane out(w, h);
     for (int y = 0; y < h; ++y) {
         for (int x = 0; x < w; ++x) {
-            out.at(x, y) = src.at(std::min(x, src.width - 1),std::min(y, src.height - 1));
+            // Past the original edge, reuse the last column or row.
+            out.at(x, y) = src.at(std::min(x, src.width - 1),
+                                  std::min(y, src.height - 1));
         }
     }
     return out;
-
 }
 
 Plane subsample_420(const Plane& src) {
@@ -42,6 +43,7 @@ Plane upsample_420(const Plane& src, int out_width, int out_height) {
     }
     return out;
 }
+
 std::vector<Block> split_into_blocks(const Plane& src) {
     const Plane padded = pad_to_multiple(src, 8);
     const int blocks_x = padded.width / 8;
@@ -62,4 +64,5 @@ std::vector<Block> split_into_blocks(const Plane& src) {
     }
     return blocks;
 }
-}
+
+}  // namespace mjpeg
